@@ -823,7 +823,7 @@ function renderAuth(mode, msg){
   appEl.innerHTML=h;
   var m=document.getElementById('aMsg');
   function say(t,bad){ m.textContent=t; m.style.color=bad?'var(--bad)':'var(--blue-deep)'; }
-  var redirect=location.origin+'/learn';
+  var redirect=location.href.split('#')[0].split('?')[0];
   document.getElementById('aGo').onclick=async function(){
     var em=(document.getElementById('em')||{}).value, pw=(document.getElementById('pw')||{}).value, r;
     say('Working...');
@@ -851,6 +851,7 @@ function startApp(u){
 async function boot(){
   var cfg=null;
   try{ var res=await fetch('/api/dronecamp-config',{cache:'no-store'}); cfg=await res.json(); }catch(e){}
+  if(!cfg||!cfg.url||!cfg.key){ try{ var r2=await fetch('dronecamp-config-v1.json',{cache:'no-store'}); cfg=await r2.json(); }catch(e){} }
   if(!cfg||!cfg.url||!cfg.key||!window.supabase){
     appEl.innerHTML='<div class="card" style="max-width:440px;margin:10px auto"><div class="eyebrow">Mohave Tech Training Group</div><h2>Student sign in</h2><p class="muted">Student accounts are being set up. Check back soon.</p></div>';
     return;
